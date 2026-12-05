@@ -1,0 +1,2 @@
+-- Production and local accounts start without personal records or target values.
+-- The browser demo generates a separate sample workspace.

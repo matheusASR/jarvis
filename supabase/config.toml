@@ -1,0 +1,17 @@
+project_id = "jarvis-app"
+
+[db]
+major_version = 17
+
+[auth]
+site_url = "http://127.0.0.1:5173"
+additional_redirect_urls = ["http://127.0.0.1:5173/auth", "http://127.0.0.1:4173/auth"]
+minimum_password_length = 8
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_confirmations = true
+
+[functions.deliver-reminders]
+verify_jwt = false

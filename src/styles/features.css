@@ -1,0 +1,153 @@
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.calendar-label {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 0;
+}
+.calendar-day {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  align-content: center;
+  gap: 1px;
+  border: 1px solid #253650;
+  background: #152239;
+  color: #d9e7ff;
+  border-radius: 8px;
+  min-height: 43px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.calendar-day.outside {
+  color: #8b9fbd;
+  background: #101b2c;
+}
+.calendar-day[aria-current],
+.calendar-day[aria-pressed='true'] {
+  border-color: #77a4ff;
+}
+.calendar-day.marked {
+  background: #153541;
+  color: #9be5d7;
+}
+.calendar-day:hover:not(:disabled) {
+  background: #253a59;
+}
+.calendar-day i {
+  color: #88e4ce;
+  line-height: 0.8;
+  font-size: 12px;
+  font-style: normal;
+}
+.workout-note {
+  margin-top: 13px;
+}
+.nutrition-metric {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+.nutrition-metric strong {
+  font-size: 26px;
+}
+.nutrition-metric span {
+  color: var(--muted);
+}
+.nutrition-metric ~ .progress {
+  margin: 8px 0;
+}
+.time-marker {
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px dashed #44618a;
+  padding-bottom: 7px;
+  margin-bottom: 9px;
+  font-size: 13px;
+}
+.timeline-card .button-icon {
+  min-height: 30px;
+  width: 30px;
+}
+.week-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.week-column {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.week-block {
+  padding: 5px 7px;
+  border-left: 2px solid;
+  background: #152239;
+  border-radius: 6px;
+  display: grid;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.settings-page [id] {
+  scroll-margin-top: 17px;
+}
+.settings-actions {
+  margin-top: 12px;
+}
+.upload-button {
+  position: relative;
+  cursor: pointer;
+}
+.upload-button:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+.upload-button input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+.onboarding-shell {
+  max-width: 630px;
+  margin: 25px auto;
+}
+.app-update {
+  position: fixed;
+  right: 15px;
+  z-index: 54;
+  bottom: calc(75px + env(safe-area-inset-bottom));
+  max-width: calc(100% - 30px);
+}
+@media (max-width: 780px) {
+  .week-list {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .calendar-grid {
+    gap: 3px;
+  }
+  .calendar-day {
+    min-height: 40px;
+  }
+  .timeline-row {
+    grid-template-columns: 51px 9px minmax(0, 1fr);
+    gap: 4px;
+  }
+  .timeline-row:not(:last-child)::before {
+    left: 59px;
+  }
+  .timeline-card .button-icon {
+    min-height: 38px;
+    width: 36px;
+  }
+}

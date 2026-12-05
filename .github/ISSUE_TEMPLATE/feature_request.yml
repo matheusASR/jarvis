@@ -1,0 +1,14 @@
+name: Feature request
+description: Suggest an improvement to Jarvis
+title: '[Feature] '
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to accomplish?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should Jarvis do?

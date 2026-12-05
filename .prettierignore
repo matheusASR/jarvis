@@ -1,0 +1,9 @@
+dist
+.npm-cache
+.playwright-browsers
+.wrangler
+coverage
+playwright-report
+test-results
+Microsoft
+package-lock.json

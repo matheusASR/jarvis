@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a problem in Jarvis
+title: '[Bug] '
+body:
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+      description: Keep personal records, credentials, and contact information out of the report.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device, and app version

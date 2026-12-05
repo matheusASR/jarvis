@@ -1,0 +1,53 @@
+# Dependencies, builds, and local tool output
+/node_modules/
+/dist/
+/coverage/
+/playwright-report/
+/playwright/.cache/
+/test-results/
+/.npm-cache/
+/.playwright-browsers/
+/.wrangler/
+/.vite/
+/Microsoft/
+*.tsbuildinfo
+*.log
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.local
+.envrc
+/.npmrc
+/.codex/
+/.agents/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local Supabase state and personal data exports
+/supabase/.temp/
+/supabase/.branches/
+/backups/
+/exports/
+jarvis-backup-*.json
+jarvis-routine.ics
+jarvis-reminders.ics
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.sql.gz
+*.dump
+
+# Editor and operating system files
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
