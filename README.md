@@ -32,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite. With Supabase unconfigured, the local workspace opens directly and saves records in that browser. You can set your display name in Settings or through `VITE_JARVIS_LOCAL_DISPLAY_NAME` in an ignored `.env.development.local` file. The development setting is excluded from the production build. Production PWA behavior is available through `npm run build` and `npm run preview`.
+Open the local address printed by Vite. With Supabase unconfigured, the local workspace opens directly and saves records in that browser. You can set your display name in Settings or through `JARVIS_LOCAL_DISPLAY_NAME` in an ignored `.env.development.local` file. The local development and preview servers use this setting, and it stays outside the production build. Production PWA behavior is available through `npm run build` and `npm run preview`.
 
 ## Configure Supabase
 

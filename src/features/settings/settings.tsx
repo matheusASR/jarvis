@@ -213,13 +213,16 @@ export default function Settings() {
             ))}
           </Panel>
         </div>
-        <Panel title="Sync and installation" action={<IconTile icon={Cloud} tone="cyan" />}>
-          <p className="muted">
-            {status}
-            {pending ? ' · ' + pending + ' pending edits' : ''}
-          </p>
+        <Panel
+          title={localOnly ? 'Installation' : 'Sync and installation'}
+          action={<IconTile icon={Cloud} tone="cyan" />}
+        >
           {!localOnly && (
             <div className="wrap">
+              <p className="muted">
+                {status}
+                {pending ? ' · ' + pending + ' pending edits' : ''}
+              </p>
               <Button size="small" onClick={refresh}>
                 Retry sync
               </Button>

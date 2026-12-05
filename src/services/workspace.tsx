@@ -56,20 +56,7 @@ export function clearAccountQueue(owner: string) {
   for (const key of queueKeys(queuePrefix + owner)) localStorage.removeItem(key);
 }
 function readPersonalWorkspace() {
-  const saved = readStorage(personalWorkspaceKey, {
-    workspace: emptyWorkspace(),
-    receipts: [] as string[],
-  });
-  const name = import.meta.env.DEV ? import.meta.env.VITE_JARVIS_LOCAL_DISPLAY_NAME?.trim() : undefined;
-  if (name && name.length <= 100 && !saved.workspace.profiles.length) {
-    saved.workspace.profiles.push({
-      id: crypto.randomUUID(),
-      revision: 0,
-      display_name: name,
-      onboarded: true,
-    });
-  }
-  return saved;
+  return readStorage(personalWorkspaceKey, { workspace: emptyWorkspace(), receipts: [] as string[] });
 }
 type Context = {
   workspace: Workspace;
@@ -250,19 +237,54 @@ export function WorkspaceProvider({
   }, [localOnly, queueKey, sync, updateQueue]);
   useEffect(() => {
     if (!localOnly) return;
-    const receipts = new Set(localReceipts.current);
-    const next = materializeLocalTransactions(localRef.current, now.date, receipts);
-    try {
-      localStorage.setItem(
-        personalWorkspaceKey,
-        JSON.stringify({ workspace: next, receipts: [...receipts] }),
-      );
+    function persist(workspace: Workspace) {
+      const receipts = new Set(localReceipts.current);
+      const next = materializeLocalTransactions(workspace, now.date, receipts);
+      try {
+        localStorage.setItem(
+          personalWorkspaceKey,
+          JSON.stringify({ workspace: next, receipts: [...receipts] }),
+        );
+      } catch {
+        /* Report storage errors on user writes. */
+        return;
+      }
       localReceipts.current = receipts;
       localRef.current = next;
       setLocal(next);
-    } catch {
-      /* Report storage errors on user writes. */
     }
+    persist(localRef.current);
+    if (
+      localRef.current.profiles.length ||
+      !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+    )
+      return;
+
+    const controller = new AbortController();
+    void (async () => {
+      try {
+        const response = await fetch('/__jarvis/local-profile', {
+          cache: 'no-store',
+          signal: controller.signal,
+        });
+        if (!response.ok || !response.headers.get('Content-Type')?.startsWith('application/json'))
+          return;
+        const { displayName } = (await response.json()) as { displayName?: unknown };
+        const workspace = localRef.current;
+        if (controller.signal.aborted || workspace.profiles.length || typeof displayName !== 'string')
+          return;
+        const profile = validateRow('profiles', {
+          id: crypto.randomUUID(),
+          revision: 0,
+          display_name: displayName,
+          onboarded: true,
+        });
+        persist({ ...workspace, profiles: [profile] });
+      } catch {
+        /* The local display name is optional when the server is unavailable. */
+      }
+    })();
+    return () => controller.abort();
   }, [localOnly, now.date]);
   useEffect(() => {
     if (localOnly || !supabase) return;

@@ -13,6 +13,8 @@ test('starts with empty personal records even when older demo records exist', as
 
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Overview', exact: true })).toBeVisible();
+  await expect(page.getByText('Local workspace', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Saved locally', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Start with your first transaction', { exact: true })).toBeVisible();
   await expect(page.getByText('No activities today', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Daily nutrition' })).toHaveCount(0);

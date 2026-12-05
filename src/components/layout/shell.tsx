@@ -85,20 +85,11 @@ export function Shell() {
           <p className="nav-label">Workspace</p>
           {nav}
         </nav>
-        <div className="sidebar-lower">
-          <div className="sidebar-status">
-            <span className={'status-dot ' + (jarvis.status === 'Synced' ? 'green' : '')} />
-            {jarvis.status}
-          </div>
-          <Link to="/settings" className="identity">
-            {avatar}
-            <span className="identity-text">
-              <strong>{name}</strong>
-              <small>{jarvis.localOnly ? 'Local workspace' : 'Personal workspace'}</small>
-            </span>
-            <ChevronRight size={15} color="var(--muted)" />
-          </Link>
-        </div>
+        <Link to="/settings" className="identity">
+          {avatar}
+          <strong className="identity-text">{name}</strong>
+          <ChevronRight size={15} color="var(--muted)" />
+        </Link>
       </aside>
       <header className="topbar">
         <div className="crumb">
@@ -110,12 +101,6 @@ export function Shell() {
           <Brand />
         </Link>
         <div className="top-actions">
-          {jarvis.localOnly && (
-            <Link to="/settings" className="chip local-workspace-chip">
-              <span className="status-dot" />
-              Local workspace
-            </Link>
-          )}
           <Button
             size="icon"
             variant="ghost"
@@ -145,6 +130,7 @@ export function Shell() {
                   if (event.key === 'Escape') setProfile(false);
                 }}
               >
+                <p className="profile-menu-name">{name}</p>
                 <Button asChild variant="ghost">
                   <Link to="/settings" onClick={() => setProfile(false)}>
                     <Settings2 size={16} />

@@ -81,32 +81,8 @@
   background: #1a2a49;
   border-color: #2b4268;
 }
-.sidebar-lower {
-  margin-top: auto;
-  display: grid;
-  gap: 10px;
-}
-.sidebar-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 32px;
-  padding: 0 10px;
-  color: var(--muted);
-  font-size: 12px;
-}
-.status-dot {
-  flex: 0 0 6px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #75b5ff;
-  box-shadow: 0 0 10px #75b5ff5a;
-}
-.status-dot.green {
-  background: #6cd4af;
-}
 .identity {
+  margin-top: auto;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -117,11 +93,6 @@
 }
 .identity-text {
   flex: 1;
-  overflow: hidden;
-}
-.identity-text strong,
-.identity-text small {
-  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -190,6 +161,11 @@
   border: 1px solid #2b3d5b;
   border-radius: 10px;
   box-shadow: 0 13px 28px #030715a0;
+}
+.profile-menu-name {
+  padding: 8px 10px 4px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
 }
 .menu-drop .button {
   justify-content: flex-start;
@@ -275,11 +251,5 @@
 @media (max-width: 430px) {
   .top-actions {
     gap: 6px;
-  }
-}
-@media (max-width: 355px) {
-  .local-workspace-chip {
-    padding: 3px 6px;
-    font-size: 10px;
   }
 }

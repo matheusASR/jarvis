@@ -14,6 +14,7 @@ export default defineConfig({
     command: 'npm run preview -- --port 4174 --strictPort',
     url: 'http://127.0.0.1:4174',
     reuseExistingServer: !process.env.CI,
+    env: { JARVIS_LOCAL_DISPLAY_NAME: '' },
     timeout: 30_000,
   },
 });
